@@ -1,0 +1,12 @@
+[package]
+name = "camlock-device"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+async-trait = { workspace = true }
+camlock-core = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }

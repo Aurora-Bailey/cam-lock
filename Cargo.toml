@@ -1,0 +1,39 @@
+[workspace]
+members = [
+    "crates/camlock-core",
+    "crates/camlock-calibration",
+    "crates/camlock-ipc",
+    "crates/camlock-device",
+    "crates/camlock-processing",
+    "apps/camlockd",
+    "apps/camlockctl",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+anyhow = "1"
+async-trait = "0.1"
+bytes = "1"
+camlock-core = { path = "crates/camlock-core" }
+camlock-device = { path = "crates/camlock-device" }
+camlock-ipc = { path = "crates/camlock-ipc" }
+camlock-processing = { path = "crates/camlock-processing" }
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive"] }
+dirs = "5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync"] }
+tokio-stream = { version = "0.1", features = ["net"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+tonic = { version = "0.11", features = ["transport"] }
+prost = "0.12"
+tonic-build = "0.11"
+prost-build = "0.12"
+tower = "0.4"

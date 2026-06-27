@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package camlock.v1;
+
+message Empty {}
+
+message DeviceCapabilities {
+  bool supports_focus_locked = 1;
+  bool supports_lens_position = 2;
+  bool supports_white_balance_locked = 3;
+  bool supports_temperature_tint = 4;
+  bool supports_white_balance_gains = 5;
+  bool supports_exposure_custom = 6;
+  bool supports_iso = 7;
+}
+
+message DeviceLockState {
+  optional float focus = 1;
+  optional float white_balance_temperature = 2;
+  optional float white_balance_tint = 3;
+  optional float exposure_duration = 4;
+  optional float iso = 5;
+}
+
+message DeviceSnapshot {
+  string id = 1;
+  string display_name = 2;
+  bool connected = 3;
+  DeviceCapabilities capabilities = 4;
+  int64 last_seen_unix = 5;
+  DeviceLockState lock_state = 6;
+  optional string calibration_profile = 7;
+}
+
+message ListDevicesResponse {
+  repeated DeviceSnapshot devices = 1;
+}
+
+message GetDeviceRequest {
+  string id = 1;
+}
+
+message DeviceSettings {
+  string device_id = 1;
+  DeviceLockState lock_state = 2;
+  optional string calibration_profile = 3;
+}
+
+message ApplyPresetRequest {
+  string preset_id = 1;
+}
+
+message StreamingStatusResponse {
+  map<string, uint32> client_counts = 1;
+}
+
+service Camlock {
+  rpc ListDevices(Empty) returns (ListDevicesResponse);
+  rpc GetDeviceCapabilities(GetDeviceRequest) returns (DeviceSnapshot);
+  rpc SetDeviceSettings(DeviceSettings) returns (DeviceSnapshot);
+  rpc SetCalibrationProfile(DeviceSettings) returns (DeviceSnapshot);
+  rpc ClearCalibration(GetDeviceRequest) returns (DeviceSnapshot);
+  rpc ApplyPresetToAll(ApplyPresetRequest) returns (Empty);
+  rpc GetStreamingStatus(Empty) returns (StreamingStatusResponse);
+}
